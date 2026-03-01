@@ -1,0 +1,48 @@
+@if (resetCodeFlag){
+    <section class="w-3/4 mx-auto">
+
+        <h1 class="text-green-600 text-xl my-5 font-meduim">ForgetPassword :</h1>
+        @if (errMsg()) {
+          <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+            <p>{{errMsg()}}</p>
+          </div>
+        }
+    
+        <form class="max-w-sm mx-auto" [formGroup]="resetCodeForm">
+            <div class="mb-3">
+                <label for="code" class="block mb-1 text-sm font-medium text-heading">Code :</label>
+                <input formControlName="resetCode"
+                 type="text" id="code" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-green-600 focus:border-green-600 block w-full px-3 py-2.5 shadow placeholder:text-body" />
+        
+                 @if (resetCodeForm.get('resetCode')?.errors && resetCodeForm.get('resetCode')?.touched){
+                  <div class="p-1 text-sm text-fg-danger-strong rounded-base bg-danger-soft" role="alert">
+                    @if (resetCodeForm.get('resetCode')?.errors?.['required']){
+                    <p>resetCode is reqierd</p>
+                    }
+                    @else if (resetCodeForm.get('resetCode')?.errors?.['pattern']) {
+                      <p>resetCode not valid</p>
+                    }
+                  
+                  </div> 
+                } 
+              </div>
+              <button [disabled]="resetCodeForm.invalid" (click)="submitresetCode()" class="btn-main mb-5 block ms-auto">
+                @if (isLoading()) {
+                <span><i class="fa-solid fa-spinner fa-spin"></i></span>
+        
+                }
+                @else{
+                  <span>submit</span>
+                }
+                
+                
+                </button>
+    
+        </form>
+    </section>
+}
+
+@if (resetNewPasswordFlag){
+    <app-resetnewpassword></app-resetnewpassword>
+}
+

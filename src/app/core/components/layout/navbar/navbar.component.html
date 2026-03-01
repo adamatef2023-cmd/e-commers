@@ -1,0 +1,133 @@
+
+
+<nav class="bg-gray-100 fixed w-full z-20 top-0 start-0 border-b border-default">
+    <div class="max-w-screen-lg flex flex-wrap items-center justify-between mx-auto p-3">
+    <a routerLink="home" routerLinkActive="text-green-600"
+    href="https://flowbite.com/" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <img src="images/freshcart-logo.svg" class="h-7" alt="Flowbite Logo" />
+        
+    </a>
+    <div class="inline-flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+       <ul class="flex items-center gap-x-3">
+        <li>
+            <a href="#" class="p-1"> <i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="p-1"> <i class="fa-brands fa-github"></i></a>
+            <a href="#" class="p-1"> <i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="p-1"> <i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="p-1"> <i class="fa-brands fa-linkedin-in"></i></a>
+            
+        </li>
+        
+<button id="dropdownHelperRadioButton" data-dropdown-toggle="dropdownHelperRadio" class="inline-flex items-center justify-center text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none" type="button">
+  {{'navbar.Language'| translate}} 
+</button>
+
+<!-- Dropdown menu -->
+<div id="dropdownHelperRadio" class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-56" data-popper-reference-hidden="" data-popper-escaped="" data-popper-placement="top">
+    <ul class="p-2 text-sm text-body font-medium" aria-labelledby="dropdownHelperRadioButton">
+      <li>
+        <div 
+         class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+          <div (click)="mytranclateService.changeLanguage('en')"
+           class="flex items-center h-5">
+              <input id="helper-radio-4" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+          </div>
+          <div class="ms-2 text-sm">
+              <label for="helper-radio-4" class="select-none font-medium text-heading">
+                <div class="mb-1">English</div>
+              </label>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div 
+         class="flex p-2 w-full hover:bg-neutral-tertiary-medium hover:text-heading rounded">
+          <div (click)="mytranclateService.changeLanguage('ar')"
+           class="flex items-center h-5">
+              <input id="helper-radio-4" name="helper-radio" type="radio" value="" class="w-4 h-4 text-neutral-primary border-default-strong bg-neutral-secondary-strong rounded-full checked:border-brand focus:ring-2 focus:outline-none focus:ring-brand-subtle border border-default appearance-none">
+          </div>
+          <div class="ms-2 text-sm">
+              <label for="helper-radio-4" class="select-none font-medium text-heading">
+                <div class="mb-1">العربية</div>
+              </label>
+          </div>
+        </div>
+      </li>
+    </ul>
+</div>
+
+
+        @if (!isLogin) {
+          <li>
+            <a  class="block md:py-2 md:px-3 text-black  rounded hover:bg-red-500 hover:text-white   md:p-0" aria-current="page"
+            routerLink="register" routerLinkActive="text-green-600">{{'navbar.Register'| translate}}</a>
+          </li>
+          <li>
+            <a  class="block md:py-2 md:px-3 text-black  rounded hover:bg-red-500 hover:text-white   md:p-0" aria-current="page"
+            routerLink="login" routerLinkActive="text-green-600">{{'navbar.Login'| translate}}</a>
+          </li>
+        }
+        @else {
+
+           <button type="button" class="relative text-white bg-green-700 box-border border border-transparent hover:bg-green-900 focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm p-3 focus:outline-none">
+ 
+          <i class="fas fa-cart-shopping "></i>
+          <span class="sr-only">Notifications</span>
+        <div class="absolute inline-flex items-center justify-center w-6 h-6 text-xs font-bold text-white bg-danger border-2 border-buffer rounded-full -top-2 -end-2">
+          {{cartItem()}}</div>
+      </button>
+          <li>
+            <a  (click)="authService.logOut()" class="cursor-pointer block md:py-2 md:px-3 text-black  rounded hover:bg-red-500 hover:text-white   md:p-0 " aria-current="page"
+            routerLink="logout" routerLinkActive="text-green-600">{{'navbar.logout'| translate}}</a>
+          </li>
+        }
+          
+       </ul>
+        <button data-collapse-toggle="navbar-cta" type="button" class="inline-flex items-center p-2 w-9 h-9 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary" aria-controls="navbar-cta" aria-expanded="false">
+          <span class="sr-only">Open main menu</span>
+          <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
+      </button>
+    </div>
+    <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-cta">
+      <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0">
+        <li>
+          <a  class="block py-2 px-3 text-black  rounded   md:p-0" aria-current="page" 
+          routerLink="home" routerLinkActive="text-green-600">{{'navbar.Home'| translate}}</a>
+        </li>
+
+        @if (isLogin) {
+
+<div >
+  
+          <li class="relative">
+        <div class="absolute mt-5 block ms-auto  inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-blue-400 border-2 border-buffer rounded-full ">
+          {{cartItem()}}</div>
+
+            <a  class="block py-2 px-3 text-black  rounded   md:p-0" aria-current="page"
+            routerLink="cart" routerLinkActive="text-green-600">{{'navbar.Cart'| translate}}</a>
+       
+          </li>
+          
+     
+
+</div>
+        }
+       
+          <li>
+            <a  class="block py-2 px-3 text-black  rounded   md:p-0" aria-current="page"
+            routerLink="products" routerLinkActive="text-green-600">{{'navbar.Products'| translate}}</a>
+          </li>
+          <li>
+            <a  class="block py-2 px-3 text-black  rounded   md:p-0" aria-current="page"
+            routerLink="categories" routerLinkActive="text-green-600">{{'navbar.Categories'| translate}}</a>
+          </li>
+          <li>
+            <a  class="block py-2 px-3 text-black  rounded   md:p-0" aria-current="page"
+            routerLink="brands" routerLinkActive="text-green-600">{{'navbar.Brands'| translate}}</a>
+          </li>
+       
+      </ul>
+    </div>
+    </div>
+  </nav>
+  

@@ -1,0 +1,54 @@
+import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { FormGroup, FormControl, Validators, ɵInternalFormsSharedModule, ReactiveFormsModule } from '@angular/forms';
+import { AuthService } from '../../../services/auth/auth.service';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-resetnewpassword',
+  imports: [ReactiveFormsModule],
+  templateUrl: './resetnewpassword.component.html',
+  styleUrl: './resetnewpassword.component.scss',
+})
+export class ResetnewpasswordComponent {
+
+    
+resetNewPasswordForm:FormGroup=new FormGroup({
+  email: new FormControl(null,[Validators.required, Validators.email]),
+  newPassword: new FormControl(null,[Validators.required, Validators.pattern(/^[A-Z][a-z0-9]{7,20}$/)]),
+})
+
+ errMsg:WritableSignal<string>=signal<string>('');
+ isLoading : WritableSignal <boolean>=signal<boolean>(false);
+ 
+
+
+   authService:AuthService = inject(AuthService);
+   router:Router = inject(Router);
+
+submitresetNewPassword(){
+  if (this.resetNewPasswordForm.valid) {
+     this.isLoading.set(true)
+    this.authService.resetNewPassword(this.resetNewPasswordForm.value).subscribe({
+      next:res => {
+        console.log(res);
+        this.isLoading.set(false);
+        localStorage.setItem('userToken' , res.token);
+        this.authService.decodeUserData();
+        this.router.navigate(['home']);
+
+      },
+      error:err => {
+        this.errMsg.set(err.error.message);
+        // console.log(err.error.message);
+        this.isLoading.set(false)
+        
+      }
+    })
+    
+    
+  }
+
+}
+
+
+}

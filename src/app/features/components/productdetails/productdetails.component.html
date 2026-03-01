@@ -1,0 +1,20 @@
+
+<section class="flex flex-col mt-12 items-center bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs md:flex-row mb-5  md:flex-row">
+    <img class="object-cover md:1/4 w-full rounded-base  h-64 md:h-auto md:w-48 mb-4 md:mb-0" [src]="product().imageCover" [alt]="product().title">
+    <div class="flex md:3/4 flex-col justify-between md:p-4  pl-6 leading-normal">
+        <h1 class="mb-2 text-xl font-bold tracking-tight text-heading">{{product().title |onsale}}</h1>
+        <p class="mb-6 text-body">{{product().description}}</p>
+        <span class="mb-2 text-sm text-green-700">{{product().category.name}}</span>
+       <div class="flex justify-between items-center mb-3">
+        <span>{{product().price |currency}}EGP</span>
+        <span><i class="fas fa-star text-yellow-500"></i>{{product().ratingsAverage}}</span>
+       </div>
+        <div>
+            <button (click)="addProductToCart(product()._id)"
+             type="button" class="inline-flex items-center w-auto text-white bg-green-700 box-border cursor-pointer border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                + Add To Cart
+            </button>
+        </div>
+    </div>
+</section>
+

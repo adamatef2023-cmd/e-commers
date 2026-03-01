@@ -1,0 +1,49 @@
+import { Component, inject, signal, WritableSignal } from '@angular/core';
+import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
+import { AuthService } from '../../../services/auth/auth.service';
+import { ResetnewpasswordComponent } from "../resetnewpassword/resetnewpassword.component";
+
+@Component({
+  selector: 'app-resetcode',
+  imports: [ReactiveFormsModule, ResetnewpasswordComponent],
+  templateUrl: './resetcode.component.html',
+  styleUrl: './resetcode.component.scss',
+})
+export class ResetcodeComponent {
+  
+resetCodeForm:FormGroup=new FormGroup({
+  resetCode: new FormControl(null,[Validators.required, Validators.pattern(/^[0-9]{4,}$/)]),
+})
+
+ errMsg:WritableSignal<string>=signal<string>('');
+ isLoading : WritableSignal <boolean>=signal<boolean>(false);
+ resetCodeFlag:boolean = true;
+ resetNewPasswordFlag:boolean = false;
+
+
+   authService:AuthService = inject(AuthService);
+
+submitresetCode(){
+  if (this.resetCodeForm.valid) {
+     this.isLoading.set(true)
+    this.authService.verifyResetCode(this.resetCodeForm.value).subscribe({
+      next:res => {
+        console.log(res);
+        this.isLoading.set(false);
+        this.resetCodeFlag =false;
+        this.resetNewPasswordFlag = true;
+      },
+      error:err => {
+        this.errMsg.set(err.error.message);
+        // console.log(err.error.message);
+        this.isLoading.set(false);
+        
+      }
+    })
+    
+    
+  }
+
+}
+
+}

@@ -1,0 +1,82 @@
+{
+    "navbar":{
+        "Home" : "الرئيسية",
+        "Cart" : "السلة",
+        "Products" : "منتجات",
+        "Categories" : "تصنيفات",
+        "Brands" : "براندات",
+        "logout" : "خروج",
+        "Login" : "دخول",
+        "Register" : "انشاء حساب",
+        "Language" : "اللغة"
+
+        
+    },
+
+    "home":{
+        "popular Categories" : "الفئات المشهورة",
+        "wishlist Product" : "المنتجات المرشحة"
+
+
+    },
+
+    "cart":{
+        "Shop Cart" : "سلة المنتجات",
+        "Total Cart Price" : "السعر الكلى",
+        "Clear All" : "حذف الكل",
+        "Order" : "شراء",
+        "Price" : "السعر",
+        "Remove" : "ازالة",
+        "EGP":"ج"
+
+
+    },
+
+    "wishlist":{
+        "Shop Wishlist" : "سلة المنتجات",
+        "Price" : "السعر",
+       
+        "Remove" : "ازالة",
+        "EGP":"ج"
+
+      
+    },
+    "register":{
+        "Register Now" : "سجل الان",
+        "name" : "الاسم",
+        "email" : "الايميل",
+        "password" : "كلمة المرور",
+        "repassword" : "تاكيد كلمة المرور",
+        "phone" : "الهاتف",
+        "Register" : "تسجيل دخول",
+       
+        "name is reqierd" :"الاسم مطلوب",
+        "name min length : 3" :"اقل عدد احرف :3",
+        "name max length :20" :"اكثر عدد احرف:20",
+        "email is reqierd" :"الايميل مطلوب",
+        "email not valid" :"الايميل غير صالح",
+        "password is reqierd" :"كلمة المرور مطلوبه",
+        "password not valid" :"كلمة المرور غير صالحه",
+        "repassword is reqierd" :"يجب تاكيد كلمة المرور",
+        "repassword not match password" :"لا تطابق كلمة المرور",
+        "phone is reqierd" :"رقم الهاتف مطلوب",
+        "phone not valid" :"رقم الهاتف غير صالح"
+
+      
+    },
+    "login":{
+        "logIn Now" : "تسجيل دخول الان",
+        "email" : "الايميل",
+        "password" : "كلمة المرور",
+        "email is reqierd" :"الايميل مطلوب",
+        "email not valid" :"الايميل غير صالح",
+        "password is reqierd" :"كلمة المرور مطلوبه",
+        "password not valid" :"كلمة المرور غير صالحه",
+        "ForgetPassword" :"نسيت كلمة المرور",
+        "logIn" :"دخول",
+        "submit" :"ارسال"
+
+
+      
+    }
+}

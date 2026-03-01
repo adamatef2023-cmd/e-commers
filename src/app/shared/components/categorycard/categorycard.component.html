@@ -1,0 +1,43 @@
+   @if (Product()) {
+     <div class="bg-neutral-primary-soft cursor-pointer overflow-hidden group block p-3 pb-0 border border-default rounded-base shadow-xs">
+       <!-- @if (prouductService.isLClicked()) {
+        <span (click)="addProductToWishlist(Product().id)"  >
+        <i id="gray" class="fa-solid fa-heart text-red-700  ms-0  " ></i>
+
+      </span>
+       }
+       @else {
+        <span (click)="addProductToWishlist(Product().id)"  >
+        <i id="gray" class="fa-solid fa-heart text-gray-400  ms-0  " ></i>
+
+      </span>
+       } -->
+      
+        <!-- <i (click)="addProductToWishlist(Product().id)"  [ngClass]="{
+          'text-red-700':isLClicked,
+          'text-gray-400':!isLClicked
+        }" class="fa-solid fa-heart   ms-0  " ></i> -->
+
+      <!-- <i id="red" class="fa-solid fa-heart-circle-check text-red-700 ms-0"></i> -->
+        <!-- <i id="gray" class="fa-solid fa-heart text-gray-400 ms-0 " ></i> -->
+    
+      <div [routerLink]="['/categorydetails', Product()._id]" >
+               <img class="rounded-base" [src]="Product().image" [alt]="Product().name" />
+       
+        <div class="mt-6 mb-2">
+            <span class="text-xs text-green-700">{{Product().name}}</span>
+            <h2 class="mt-6 mb-2 text-base font-semibold tracking-tight text-heading">{{Product().name.split(' ').slice(0,2).join(' ')}}</h2>
+    
+        </div>
+        <div class="flex justify-between items-center">
+     <span class="text-xs text-gray-500">{{Product().slug}}</span>
+     <span class="text-xs text-gray-500">
+        <i class="fa-solid fa-star text-yellow-400"></i>
+        {{Product().updatedAt}}
+     </span>
+        </div>
+      </div>
+
+       
+    </div>
+   }

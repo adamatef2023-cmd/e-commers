@@ -1,0 +1,17 @@
+
+<section class="flex flex-col mt-12 items-center bg-neutral-primary-soft p-6 border border-default rounded-base shadow-xs md:flex-row mb-5  md:flex-row">
+    <img class="object-cover md:1/4 w-full rounded-base  h-64 md:h-auto md:w-48 mb-4 md:mb-0" [src]="product().image" [alt]="product().name">
+    <div class="flex md:3/4 flex-col justify-between md:p-4  pl-6 leading-normal">
+        <h1 class="mb-2 text-xl font-bold tracking-tight text-heading">{{product().name |onsale}}</h1>
+        <p class="mb-6 text-body">{{product().createdAt}}</p>
+        <span class="mb-2 text-sm text-green-700">{{product().name}}</span>
+       <div class="flex justify-between items-center mb-3">
+        <span>{{product().updatedAt }}</span>
+        <span><i class="fas fa-star text-yellow-500"></i>{{product().slug}}</span>
+       </div>
+        <div>
+           
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,20 @@
+export interface AllCatygoryResponse {
+  results: number
+  metadata: Metadata
+  data: Product[]
+}
+
+export interface Metadata {
+  currentPage: number
+  numberOfPages: number
+  limit: number
+}
+
+export interface Product {
+  _id: string
+  name: string
+  slug: string
+  image: string
+  createdAt: string
+  updatedAt: string
+}

@@ -1,0 +1,50 @@
+
+
+<section class="w-3/4 mx-auto mt-12 mb-6 p-6 bg-neutral-primary-soft border border-default rounded-base shadow-xs">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+          <h1 class="text-lg font-semibold  text-heading">{{'cart.Shop Cart'| translate}} :</h1>
+        <p class="text-lg font-semibold my-2 text-green-700">{{'cart.Total Cart Price'| translate}} : {{cartData().totalCartPrice}}{{'cart.EGP'| translate}}</p>
+      </div>
+        <!-- <button class="font-medium bg-green-700 text-fg-brand hover:underline">Clear All</button> -->
+        <button (click)="clearUserCart()"
+             type="button" class="inline-flex items-center w-auto text-white bg-green-700 box-border cursor-pointer border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                {{'cart.Clear All'| translate}}
+            </button>
+   </div>
+   <div class="flow-root">
+        <ul role="list" class="divide-y divide-default">
+          @for (item of cartData().products; track $index) {
+              <li class="py-4 sm:py-4">
+                <div class="flex items-center gap-2">
+                    <div class="shrink-0">
+                        <img class="w-30 h-30 rounded-full" [src]="item.product.imageCover" alt="Neil image">
+                    </div>
+                    <div class="flex-1 min-w-0 ms-2">
+                        <h2 class="font-medium text-heading truncate">
+                            {{item.product.title}}
+                        </h2>
+                        <p class="text-sm my-1 text-green-700 truncate">
+                            {{'cart.Price'| translate}} : {{item.price}}
+                        </p>
+                        <button (click)="removeSpecificProductFromCart(item.product._id)" class="cursor-pointer"><i class="fas fa-trash text-green-700"></i>{{'cart.Remove'| translate}}</button>
+                    </div>
+                    <div class="inline-flex items-center font-medium text-heading">
+                       <button (click)="updateProductCartCount(item.product._id ,item.count=item.count+1)" class="bg-green-700 text-white cursor-pointer px-2 py-2 rounded">+</button>
+                       <span class="px-1">{{item.count}}</span>
+                       <button (click)="updateProductCartCount(item.product._id ,item.count=item.count-1)" class="bg-red-700 text-white cursor-pointer px-2 py-2 rounded">-</button>
+
+                    </div>
+                </div>
+            </li>
+          }
+           
+        </ul>
+
+        <button [routerLink]="['/shappingadress',cartData()._id ]" 
+             type="button" class=" block ms-auto items-center w-auto text-white bg-green-700 box-border cursor-pointer border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+                {{'cart.Order'| translate}}
+            </button>
+   </div>
+</section>
+

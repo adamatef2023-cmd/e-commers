@@ -1,0 +1,79 @@
+{
+    "navbar":{
+        "Home" : "Home",
+        "Cart" : "Cart",
+        "Products" : "Products",
+        "Categories" : "Categories",
+        "Brands" : "Brands",
+        "logout" : "logout",
+        "Login" : "Login",
+        "Register" : "Register",
+        "Language" : "Language"
+        
+    },
+
+    "home":{
+        "popular Categories" : "popular Categories",
+        "wishlist Product" : "wishlist Product"
+
+    },
+
+    "cart":{
+        "Shop Cart" : "Shop Cart",
+        "Total Cart Price" : "Total Cart Price",
+        "Clear All" : "Clear All",
+        "Order" : "Order",
+        "Price" : "Price",
+        "Remove" : "Remove",
+        "EGP":"EGP"
+
+    }
+    ,
+
+    "wishlist":{
+        "Shop Wishlist" : "Shop Wishlist",
+        "Price" : "Price",
+       
+        "Remove" :"Remove",
+        "EGP":"EGP"
+
+      
+    },
+    "register":{
+        "Register Now" : "Register Now",
+        "name" : "name",
+        "email" : "email",
+        "password" : "password",
+        "repassword" : "repassword",
+        "phone" : "phone",
+        "Register" : "Register",
+       
+        "name is reqierd" :"name is reqierd",
+        "name min length : 3" :"name min length : 3",
+        "name max length :20" :"name max length :20",
+        "email is reqierd" :"email is reqierd",
+        "email not valid" :"email not valid",
+        "password is reqierd" :"password is reqierd",
+        "password not valid" :"password not valid",
+        "repassword is reqierd" :"repassword is reqierd",
+        "repassword not match password" :"repassword not match password",
+        "phone is reqierd" :"phone is reqierd",
+        "phone not valid" :"phone not valid"
+
+      
+    },
+    "login":{
+        "logIn Now" : "logIn Now",
+        "email" : "email",
+        "password" : "password",
+        "email is reqierd" :"email is reqierd",
+        "email not valid" :"email not valid",
+        "password is reqierd" :"password is reqierd",
+        "password not valid" :"password not valid",
+        "ForgetPassword" :"ForgetPassword",
+        "logIn" :"logIn",
+        "submit" :"submit"
+
+      
+    }
+}
